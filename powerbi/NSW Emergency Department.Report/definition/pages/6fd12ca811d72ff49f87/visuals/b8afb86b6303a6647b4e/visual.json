@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "b8afb86b6303a6647b4e",
+  "position": {
+    "x": 1007,
+    "y": 18,
+    "z": 5000,
+    "width": 230,
+    "height": 155,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Latest attendance YoY"
+                }
+              },
+              "queryRef": "Activity.Latest attendance YoY",
+              "nativeQueryRef": "Latest attendance YoY",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Attendance change YoY'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

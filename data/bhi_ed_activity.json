@@ -1,0 +1,16 @@
+[
+  {
+    "source_url": "https://www.bhi.nsw.gov.au/__data/assets/pdf_file/0003/1039935/BHI_HQ63_Oct-Dec2025_Report.pdf#page=30",
+    "rows": [
+      {"quarter": "2024-Q4", "ambulance_arrivals": 196617, "attendances": 802527, "presentations": 786812, "triage_counts": [6719, 124376, 300670, 290966, 64081]},
+      {"quarter": "2025-Q4", "ambulance_arrivals": 200848, "attendances": 820009, "presentations": 804260, "triage_counts": [7227, 132076, 320219, 285428, 59310]}
+    ]
+  },
+  {
+    "source_url": "https://www.bhi.nsw.gov.au/__data/assets/pdf_file/0003/1052787/BHI_HQ64_JanMar2026_Report.pdf#page=35",
+    "rows": [
+      {"quarter": "2025-Q1", "ambulance_arrivals": 190894, "attendances": 785086, "presentations": 769443, "triage_counts": [6510, 125770, 298919, 278463, 59781]},
+      {"quarter": "2026-Q1", "ambulance_arrivals": 199525, "attendances": 791987, "presentations": 775755, "triage_counts": [6615, 128863, 308704, 273880, 57693]}
+    ]
+  }
+]

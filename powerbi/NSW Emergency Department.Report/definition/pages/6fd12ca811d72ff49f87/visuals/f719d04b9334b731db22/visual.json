@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "f719d04b9334b731db22",
+  "position": {
+    "x": 720,
+    "y": 190,
+    "z": 7000,
+    "width": 536,
+    "height": 500,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Triage"
+                    }
+                  },
+                  "Property": "Urgency"
+                }
+              },
+              "queryRef": "Triage.Urgency",
+              "nativeQueryRef": "Urgency",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Triage"
+                    }
+                  },
+                  "Property": "Latest triage presentations"
+                }
+              },
+              "queryRef": "Triage.Latest triage presentations",
+              "nativeQueryRef": "Latest triage presentations",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Triage"
+                  }
+                },
+                "Property": "Urgency"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Triage mix in latest selected quarter'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

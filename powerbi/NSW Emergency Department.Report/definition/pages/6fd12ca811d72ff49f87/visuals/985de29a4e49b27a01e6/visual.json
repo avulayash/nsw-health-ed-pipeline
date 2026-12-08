@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "985de29a4e49b27a01e6",
+  "position": {
+    "x": 766,
+    "y": 18,
+    "z": 4000,
+    "width": 230,
+    "height": 155,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Latest ambulance arrivals"
+                }
+              },
+              "queryRef": "Activity.Latest ambulance arrivals",
+              "nativeQueryRef": "Latest ambulance arrivals",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Arrivals by ambulance'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

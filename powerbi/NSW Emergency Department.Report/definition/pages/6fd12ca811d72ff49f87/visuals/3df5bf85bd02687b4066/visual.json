@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "3df5bf85bd02687b4066",
+  "position": {
+    "x": 284,
+    "y": 18,
+    "z": 2000,
+    "width": 230,
+    "height": 155,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Latest attendances"
+                }
+              },
+              "queryRef": "Activity.Latest attendances",
+              "nativeQueryRef": "Latest attendances",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ED attendances'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

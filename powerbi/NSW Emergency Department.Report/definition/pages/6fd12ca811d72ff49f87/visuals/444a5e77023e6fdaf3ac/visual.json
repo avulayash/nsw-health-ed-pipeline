@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "444a5e77023e6fdaf3ac",
+  "position": {
+    "x": 525,
+    "y": 18,
+    "z": 3000,
+    "width": 230,
+    "height": 155,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Latest presentations"
+                }
+              },
+              "queryRef": "Activity.Latest presentations",
+              "nativeQueryRef": "Latest presentations",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Emergency presentations'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

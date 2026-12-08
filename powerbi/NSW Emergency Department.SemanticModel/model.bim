@@ -1,0 +1,160 @@
+{
+  "name": "NSW Emergency Department",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-AU",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Activity",
+        "columns": [
+          {
+            "name": "Quarter",
+            "sourceColumn": "Quarter",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ambulance",
+            "sourceColumn": "Ambulance",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Attendances",
+            "sourceColumn": "Attendances",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Presentations",
+            "sourceColumn": "Presentations",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BHI Source URL",
+            "sourceColumn": "BHI Source URL",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Activity",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Quarter\", \"Ambulance\", \"Attendances\", \"Presentations\", \"BHI Source URL\"}, {{\"2024-Q4\", 196617, 802527, 786812, \"https://www.bhi.nsw.gov.au/__data/assets/pdf_file/0003/1039935/BHI_HQ63_Oct-Dec2025_Report.pdf#page=30\"}, {\"2025-Q1\", 190894, 785086, 769443, \"https://www.bhi.nsw.gov.au/__data/assets/pdf_file/0003/1052787/BHI_HQ64_JanMar2026_Report.pdf#page=35\"}, {\"2025-Q4\", 200848, 820009, 804260, \"https://www.bhi.nsw.gov.au/__data/assets/pdf_file/0003/1039935/BHI_HQ63_Oct-Dec2025_Report.pdf#page=30\"}, {\"2026-Q1\", 199525, 791987, 775755, \"https://www.bhi.nsw.gov.au/__data/assets/pdf_file/0003/1052787/BHI_HQ64_JanMar2026_Report.pdf#page=35\"}}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Quarter\", type text}, {\"Ambulance\", Int64.Type}, {\"Attendances\", Int64.Type}, {\"Presentations\", Int64.Type}, {\"BHI Source URL\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "ED attendances",
+            "expression": "SUM(Activity[Attendances])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Latest attendances",
+            "expression": [
+              "VAR Q = MAX(Activity[Quarter])",
+              "RETURN CALCULATE(SUM(Activity[Attendances]), Activity[Quarter] = Q)"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Latest presentations",
+            "expression": [
+              "VAR Q = MAX(Activity[Quarter])",
+              "RETURN CALCULATE(SUM(Activity[Presentations]), Activity[Quarter] = Q)"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Latest ambulance arrivals",
+            "expression": [
+              "VAR Q = MAX(Activity[Quarter])",
+              "RETURN CALCULATE(SUM(Activity[Ambulance]), Activity[Quarter] = Q)"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Latest attendance YoY",
+            "expression": [
+              "VAR Q = MAX(Activity[Quarter])",
+              "VAR Prior = FORMAT(VALUE(LEFT(Q, 4)) - 1, \"0000\") & RIGHT(Q, 3)",
+              "VAR Before = CALCULATE([ED attendances], REMOVEFILTERS(Activity), Activity[Quarter] = Prior)",
+              "RETURN IF(NOT ISBLANK(Before), DIVIDE([Latest attendances] - Before, Before))"
+            ],
+            "formatString": "0.00%;-0.00%;0.00%"
+          }
+        ]
+      },
+      {
+        "name": "Triage",
+        "columns": [
+          {
+            "name": "Quarter",
+            "sourceColumn": "Quarter",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Urgency",
+            "sourceColumn": "Urgency",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Presentations",
+            "sourceColumn": "Presentations",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Triage",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Quarter\", \"Urgency\", \"Presentations\"}, {{\"2024-Q4\", \"1 Resuscitation\", 6719}, {\"2024-Q4\", \"2 Emergency\", 124376}, {\"2024-Q4\", \"3 Urgent\", 300670}, {\"2024-Q4\", \"4 Semi-urgent\", 290966}, {\"2024-Q4\", \"5 Non-urgent\", 64081}, {\"2025-Q4\", \"1 Resuscitation\", 7227}, {\"2025-Q4\", \"2 Emergency\", 132076}, {\"2025-Q4\", \"3 Urgent\", 320219}, {\"2025-Q4\", \"4 Semi-urgent\", 285428}, {\"2025-Q4\", \"5 Non-urgent\", 59310}, {\"2025-Q1\", \"1 Resuscitation\", 6510}, {\"2025-Q1\", \"2 Emergency\", 125770}, {\"2025-Q1\", \"3 Urgent\", 298919}, {\"2025-Q1\", \"4 Semi-urgent\", 278463}, {\"2025-Q1\", \"5 Non-urgent\", 59781}, {\"2026-Q1\", \"1 Resuscitation\", 6615}, {\"2026-Q1\", \"2 Emergency\", 128863}, {\"2026-Q1\", \"3 Urgent\", 308704}, {\"2026-Q1\", \"4 Semi-urgent\", 273880}, {\"2026-Q1\", \"5 Non-urgent\", 57693}}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Quarter\", type text}, {\"Urgency\", type text}, {\"Presentations\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Latest triage presentations",
+            "expression": [
+              "VAR Q = MAX(Activity[Quarter])",
+              "RETURN CALCULATE(SUM(Triage[Presentations]), KEEPFILTERS(Activity[Quarter] = Q))"
+            ],
+            "formatString": "#,0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "1e89cb70-941b-4ae9-98c8-d8060a46b865",
+        "fromTable": "Triage",
+        "fromColumn": "Quarter",
+        "toTable": "Activity",
+        "toColumn": "Quarter"
+      }
+    ]
+  }
+}
